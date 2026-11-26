@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "Spam Checker for Gmail",
+  "version": "1.1",
+  "description": "Marks spam emails red and safe emails green inside Gmail, with the spam chance for each.",
+  "permissions": ["storage"],
+  "host_permissions": ["https://mail.google.com/*", "http://localhost:8000/*", "http://127.0.0.1:8000/*"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": ["https://mail.google.com/*"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": { "default_popup": "popup.html", "default_title": "Spam Checker" }
+}

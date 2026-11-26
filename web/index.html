@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spam Checker</title>
+<style>
+:root{--bg:#0b1220;--nav:#0f1729;--card:#131c31;--card2:#18233d;--line:#222f4d;--tx:#f1f5f9;--mu:#94a3b8;--pu:#7c3aed;--rd:#e11d48;--bl:#2563eb;--gr:#22c55e;--ac:#818cf8;--sh:0 8px 30px rgba(0,0,0,.35)}
+[data-theme=light]{--bg:#f1f5f9;--nav:#fff;--card:#fff;--card2:#f1f5f9;--line:#e2e8f0;--tx:#0f172a;--mu:#64748b;--ac:#4f46e5;--sh:0 8px 24px rgba(15,23,42,.08)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,Segoe UI,Roboto,sans-serif}
+nav{background:var(--nav);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.nv{max-width:1100px;margin:auto;display:flex;align-items:center;gap:6px;padding:12px 16px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:20px;display:flex;align-items:center;gap:10px;margin-right:18px}
+.logo i{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--pu),var(--bl));display:grid;place-items:center;font-style:normal}
+.tab{background:none;border:0;color:var(--mu);font:600 14px inherit;font-family:inherit;padding:9px 14px;border-radius:10px;cursor:pointer}
+.tab:hover{color:var(--tx)}.tab.on{background:var(--card2);color:var(--ac)}
+.sp{flex:1}
+.ic{width:38px;height:38px;border-radius:50%;border:0;background:var(--card2);color:var(--tx);cursor:pointer;font-size:17px}
+main{max-width:1100px;margin:auto;padding:28px 16px 60px}
+h1{font-size:32px;margin:0}h2{margin:0 0 4px;font-size:20px}
+.mu{color:var(--mu)}
+.hd{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--sh);margin-bottom:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-bottom:20px}
+.st{display:flex;align-items:center;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.st b{display:block;font-size:30px;line-height:1.1}
+.bx{width:58px;height:58px;border-radius:14px;display:grid;place-items:center;font-size:24px;flex:none}
+.btn{border:0;color:#fff;font:700 15px inherit;font-family:inherit;padding:12px 20px;border-radius:12px;cursor:pointer;text-decoration:none;display:inline-block}
+.btn:hover{filter:brightness(1.1)}.btn:disabled{opacity:.5;cursor:wait}
+.pu{background:var(--pu)}.rd{background:var(--rd)}.bl{background:var(--bl)}.gh{background:var(--card2);color:var(--tx);border:1px solid var(--line)}
+textarea,select,input[type=file],input[type=email],input[type=password],#host,#usr,#pw{width:100%;background:var(--card2);color:var(--tx);border:1px solid var(--line);border-radius:12px;padding:14px;font:15px inherit;font-family:inherit}
+textarea{min-height:190px;resize:vertical}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:14px}
+input[type=range]{accent-color:var(--pu);flex:1;min-width:140px}
+.res{display:none;align-items:center;gap:22px;flex-wrap:wrap}
+.ring{width:130px;height:130px;border-radius:50%;display:grid;place-items:center;flex:none}
+.ring span{width:98px;height:98px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-size:26px;font-weight:800}
+.tag{display:inline-block;padding:4px 12px;border-radius:8px;font-weight:700;font-size:13px}
+.ts{background:rgba(225,29,72,.15);color:#fb7185}.tg{background:rgba(34,197,94,.15);color:var(--gr)}.tb{background:rgba(99,102,241,.18);color:var(--ac)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{color:var(--mu);font-weight:600}
+.sc{overflow:auto;max-height:420px;border-radius:12px;border:1px solid var(--line)}
+.bar{height:8px;border-radius:8px;background:var(--card2);overflow:hidden;min-width:90px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--pu),var(--bl))}
+.step{display:flex;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}.step:last-child{border:0}
+.step em{width:32px;height:32px;border-radius:50%;background:var(--pu);color:#fff;display:grid;place-items:center;font-style:normal;font-weight:700;flex:none}
+code{background:var(--card2);padding:2px 7px;border-radius:6px;font-size:13px}
+.pg{display:none}.pg.on{display:block}
+</style>
+</head>
+<body>
+<nav><div class="nv">
+  <div class="logo"><i>🛡️</i>Spam Checker</div>
+  <button class="tab on" data-p="one">Check email</button>
+  <button class="tab" data-p="csv">Check many (CSV)</button>
+  <button class="tab" data-p="inb">Email inbox</button>
+  <button class="tab" data-p="perf">Model performance</button>
+  <button class="tab" data-p="ext">Gmail extension</button>
+  <span class="sp"></span>
+  <span id="srv" class="tag tb">checking…</span>
+  <button class="ic" id="th" title="Light / dark mode">☀️</button>
+</div></nav>
+
+<main>
+<!-- ONE -->
+<section class="pg on" id="one">
+  <div class="hd"><div><h1>Is this email spam?</h1><div class="mu">Paste any email. It is scored on your own computer.</div></div>
+    <div class="row" style="margin:0"><button class="btn pu" onclick="sample(0)">Try spam sample</button><button class="btn bl" onclick="sample(1)">Try genuine sample</button></div></div>
+  <div class="card">
+    <textarea id="txt" placeholder="Paste the email subject and body here…"></textarea>
+    <div class="row"><span class="mu">Sensitivity</span><input type="range" id="th1" min="10" max="90" step="5" value="50"><b id="thv">50%</b>
+      <button class="btn rd" id="go">Check email</button></div>
+  </div>
+  <div class="card res" id="res"><div class="ring" id="ring"><span id="pc"></span></div>
+    <div><h2 id="vd"></h2><div class="mu" id="ex"></div><div class="row"><span class="mu">Wrong result?</span><button class="btn gh" onclick="fb('spam')">Mark as spam</button><button class="btn gh" onclick="fb('ham')">Mark as not spam</button><span class="mu" id="fbm"></span></div></div></div>
+</section>
+
+<!-- CSV -->
+<section class="pg" id="csv">
+  <div class="hd"><div><h1>Check many emails</h1><div class="mu">Upload a CSV with one email per row.</div></div></div>
+  <div class="card">
+    <input type="file" id="file" accept=".csv">
+    <div class="row"><span class="mu">Text column</span><select id="col" style="max-width:260px"></select>
+      <span class="mu">Sensitivity</span><input type="range" id="th2" min="10" max="90" step="5" value="50"><b id="thv2">50%</b>
+      <button class="btn pu" id="run" disabled>Run check</button></div>
+    <div class="mu" id="cs" style="margin-top:10px"></div>
+  </div>
+  <div id="cout" style="display:none">
+    <div class="grid" id="cst"></div>
+    <div class="card"><div class="row" style="margin:0 0 14px;justify-content:space-between"><h2>Results</h2><button class="btn bl" id="dl">Download CSV</button></div>
+      <div class="sc"><table id="ct"></table></div><div class="mu" style="margin-top:8px">Showing first 300 rows. The download has all rows.</div></div>
+  </div>
+</section>
+
+<!-- INBOX -->
+<section class="pg" id="inb">
+  <div class="hd"><div><h1>Email inbox</h1><div class="mu">Read-only. Nothing is deleted, sent or saved.</div></div></div>
+  <div class="card"><h2>Sign in with Google (recommended)</h2>
+    <div class="mu">No password typed here. Google asks you to allow read-only access, and the access is removed right after the scan. Needs a free Client ID, see GOOGLE_SETUP.md.</div>
+    <div class="row"><input id="cid" placeholder="Google Client ID (ends with .apps.googleusercontent.com)" style="flex:1;min-width:240px;background:var(--card2);color:var(--tx);border:1px solid var(--line);border-radius:12px;padding:14px;font:15px inherit;font-family:inherit">
+      <button class="btn bl" id="gsi">Sign in with Google</button></div><div class="mu" id="gm" style="margin-top:10px"></div></div>
+  <div class="card">
+    <h2>Or use an app password</h2>
+    <div class="grid" style="margin:0">
+      <select id="prov"><option value="imap.gmail.com">Gmail</option><option value="imap.mail.yahoo.com">Yahoo</option><option value="imap.mail.me.com">iCloud</option><option value="imap.zoho.com">Zoho</option><option value="">Other (college / company)</option></select>
+      <input id="host" placeholder="IMAP server, e.g. imap.yourcollege.edu" style="display:none">
+      <input id="usr" type="email" placeholder="Email address">
+      <input id="pw" type="password" placeholder="App password">
+    </div>
+    <div class="mu" id="hlp" style="margin-top:10px">Gmail: turn on 2-Step Verification, then create an app password at myaccount.google.com/apppasswords. Your normal password will not work.</div>
+    <div class="row"><button class="btn pu" id="conn">Connect</button><span id="cm" class="mu"></span></div>
+    <div class="row" id="scanrow" style="display:none"><select id="fld" style="max-width:240px"></select>
+      <span class="mu">Emails</span><input type="range" id="cnt" min="5" max="50" value="20"><b id="cntv">20</b>
+      <button class="btn rd" id="scan">Scan emails</button></div>
+  </div>
+  <div id="iout" style="display:none"><div class="grid" id="ist"></div><div id="ilist"></div></div>
+</section>
+
+<!-- PERF -->
+<section class="pg" id="perf">
+  <div class="hd"><div><h1>Model performance</h1><div class="mu" id="pm">Loading…</div></div></div>
+  <div class="grid" id="pst"></div>
+  <div class="card"><h2>Model comparison</h2><div class="sc" style="margin-top:12px"><table id="pt"></table></div></div>
+</section>
+
+<!-- EXT -->
+<section class="pg" id="ext">
+  <div class="hd"><div><h1>Get the Gmail extension</h1><div class="mu">Colours spam and trusted mail inside your own Gmail. No password needed.</div></div>
+    <a class="btn bl" href="/extension.zip">Download extension</a></div>
+  <div class="card">
+    <div class="step"><em>1</em><div><b>Download and unzip</b><div class="mu">Click the button above and extract the zip. You get a <code>chrome_extension</code> folder.</div></div></div>
+    <div class="step"><em>2</em><div><b>Open Chrome extensions</b><div class="mu">Go to <code>chrome://extensions</code> and turn on <b>Developer mode</b>.</div></div></div>
+    <div class="step"><em>3</em><div><b>Load unpacked</b><div class="mu">Click <b>Load unpacked</b> and choose the <code>chrome_extension</code> folder.</div></div></div>
+    <div class="step"><em>4</em><div><b>Keep this server running</b><div class="mu">The window from <code>start_server.bat</code> must stay open. Status shows at the top right.</div></div></div>
+    <div class="step"><em>5</em><div><b>Open Gmail and press F5</b><div class="mu">Use the <b>Spam Checker: ON/OFF</b> button at the bottom right of Gmail.</div></div></div>
+  </div>
+</section>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const SAMPLES=["URGENT!!! You have WON a $1,000,000 prize. Click http://claim-now.example/win and send your bank details to claim your reward today. Limited time offer!",
+"Hi team, the project review is moved to Thursday at 3 pm in room 204. Please bring your progress report and the updated timeline. Thanks, Priya"];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+// theme
+let t=localStorage.getItem("theme")||"dark";
+function setT(v){t=v;document.documentElement.dataset.theme=v;$("th").textContent=v=="dark"?"☀️":"🌙";localStorage.setItem("theme",v)}
+setT(t);$("th").onclick=()=>setT(t=="dark"?"light":"dark");
+// tabs
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll(".tab,.pg").forEach(x=>x.classList.remove("on"));
+  b.classList.add("on");$(b.dataset.p).classList.add("on");if(b.dataset.p=="perf")loadPerf()});
+// API
+async function predict(texts){
+  const out=[];
+  for(let i=0;i<texts.length;i+=200){
+    const r=await fetch("/predict",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({texts:texts.slice(i,i+200)})});
+    const j=await r.json();if(j.error)throw new Error(j.error);out.push(...j.probs);
+  }return out}
+fetch("/health").then(r=>r.json()).then(j=>{$("srv").textContent="● Server online";$("srv").className="tag tg"})
+  .catch(()=>{$("srv").textContent="● Server offline";$("srv").className="tag ts"});
+// single
+function sample(i){$("txt").value=SAMPLES[i];$("go").click()}
+$("th1").oninput=e=>$("thv").textContent=e.target.value+"%";
+$("go").onclick=async()=>{
+  const v=$("txt").value.trim();if(!v)return;
+  $("go").disabled=true;
+  try{
+    const [p]=await predict([v]),th=$("th1").value/100,spam=p>=th,pc=Math.round(p*100);
+    const c=spam?"#e11d48":"#22c55e";
+    $("ring").style.background=`conic-gradient(${c} ${pc*3.6}deg,var(--card2) 0)`;
+    $("pc").textContent=pc+"%";$("pc").style.color=c;
+    $("vd").innerHTML=spam?'<span class="tag ts">SPAM</span> This looks like spam':'<span class="tag tg">GENUINE</span> This looks like a real email';
+    $("ex").textContent=`Spam score ${pc}%. It is marked as spam above ${Math.round(th*100)}%.`;
+    $("res").style.display="flex";
+  }catch(e){alert("Server not reachable. Run start_server.bat first.")}
+  $("go").disabled=false};
+async function fb(l){try{const r=await (await fetch("/feedback",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text:$("txt").value,label:l})})).json();
+  $("fbm").textContent=r.saved?"Thanks! Saved to help improve the model.":(r.error||"Not saved")}catch(e){$("fbm").textContent="Not saved"}}
+// csv
+function parseCSV(s){const R=[];let r=[],f="",q=false;
+  for(let i=0;i<s.length;i++){const c=s[i];
+    if(q){if(c=='"'){if(s[i+1]=='"'){f+='"';i++}else q=false}else f+=c}
+    else if(c=='"')q=true;else if(c==",")(r.push(f),f="");
+    else if(c=="\n"||c=="\r"){if(c=="\r"&&s[i+1]=="\n")i++;r.push(f);R.push(r);r=[];f=""}else f+=c}
+  if(f||r.length){r.push(f);R.push(r)}return R.filter(x=>x.length>1||x[0])}
+let rows=[],out=[];
+$("th2").oninput=e=>$("thv2").textContent=e.target.value+"%";
+$("file").onchange=async e=>{const f=e.target.files[0];if(!f)return;
+  rows=parseCSV(await f.text());const h=rows[0];
+  $("col").innerHTML=h.map((x,i)=>`<option value="${i}">${esc(x)}</option>`).join("");
+  const g=h.findIndex(x=>/text|body|message|email/i.test(x));if(g>=0)$("col").value=g;
+  $("cs").textContent=`${rows.length-1} rows loaded.`;$("run").disabled=false};
+$("run").onclick=async()=>{
+  $("run").disabled=true;$("cs").textContent="Checking…";
+  try{
+    const ci=+$("col").value,body=rows.slice(1),th=$("th2").value/100;
+    const probs=await predict(body.map(r=>r[ci]||""));
+    out=body.map((r,i)=>({n:i+1,text:(r[ci]||""),p:probs[i],spam:probs[i]>=th}));
+    const sp=out.filter(o=>o.spam).length;
+    $("cst").innerHTML=[["Total emails",out.length,"#1e3a8a","📧"],["Spam",sp,"#7f1d1d","🚫"],["Genuine",out.length-sp,"#14532d","✅"],["Spam share",(100*sp/out.length).toFixed(1)+"%","#581c87","📊"]]
+      .map(a=>`<div class="st"><div class="bx" style="background:${a[2]}">${a[3]}</div><div><span class="mu">${a[0]}</span><b>${a[1]}</b></div></div>`).join("");
+    $("ct").innerHTML="<tr><th>#</th><th>Email</th><th>Result</th><th>Spam score</th></tr>"+out.slice(0,300).map(o=>
+      `<tr><td>${o.n}</td><td>${esc(o.text.slice(0,110))}</td><td><span class="tag ${o.spam?"ts":"tg"}">${o.spam?"Spam":"Genuine"}</span></td><td><div class="bar"><i style="width:${o.p*100}%"></i></div></td></tr>`).join("");
+    $("cout").style.display="block";$("cs").textContent="Done.";
+  }catch(e){$("cs").textContent="Server not reachable. Run start_server.bat first."}
+  $("run").disabled=false};
+$("dl").onclick=()=>{const q=s=>'"'+String(s).replace(/"/g,'""')+'"';
+  const c="row,result,spam_score,text\n"+out.map(o=>[o.n,o.spam?"spam":"genuine",o.p,q(o.text)].join(",")).join("\n");
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([c],{type:"text/csv"}));a.download="batch_results.csv";a.click()};
+// inbox
+const HELP={"imap.gmail.com":"Gmail: turn on 2-Step Verification, then create an app password at myaccount.google.com/apppasswords. Your normal password will not work.","imap.mail.yahoo.com":"Yahoo: Account > Security > Generate app password.","imap.mail.me.com":"iCloud: appleid.apple.com > Sign-In and Security > App-Specific Passwords.","imap.zoho.com":"Zoho: Accounts > Security > App Passwords.","":"Use your mail password, or an app password if your provider offers one."};
+const hostV=()=>$("prov").value||$("host").value.trim();
+$("prov").onchange=()=>{$("host").style.display=$("prov").value?"none":"block";$("hlp").textContent=HELP[$("prov").value]};
+$("cnt").oninput=e=>$("cntv").textContent=e.target.value;
+const mb=(p,x)=>fetch("/mailbox/"+p,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({host:hostV(),user:$("usr").value,password:$("pw").value,...x})}).then(r=>r.json());
+$("conn").onclick=async()=>{
+  $("conn").disabled=true;$("cm").textContent="Connecting…";
+  try{const j=await mb("folders",{});if(j.error)throw new Error(j.error);
+    $("fld").innerHTML=j.folders.map(f=>`<option>${esc(f)}</option>`).join("");
+    const i=j.folders.findIndex(f=>f.toUpperCase()=="INBOX");if(i>=0)$("fld").selectedIndex=i;
+    $("scanrow").style.display="flex";$("cm").textContent="Connected. Pick a folder and press Scan."}
+  catch(e){$("cm").textContent="Could not log in. Use an app password, enable IMAP, check the server name. ("+e.message+")"}
+  $("conn").disabled=false};
+$("scan").onclick=async()=>{
+  $("scan").disabled=true;$("cm").textContent="Reading and scoring…";
+  try{const j=await mb("scan",{folder:$("fld").value,n:+$("cnt").value});if(j.error)throw new Error(j.error);
+    showInbox(j.mails);$("cm").textContent="Done."}
+  catch(e){$("cm").textContent="Could not read this folder: "+e.message}
+  $("scan").disabled=false};
+function showInbox(M){const th=$("th1").value/100,sp=M.filter(m=>m.p>=th&&!m.trusted).length,tr=M.filter(m=>m.trusted).length;
+    $("ist").innerHTML=[["Scanned",M.length,"#1e3a8a","📧"],["Spam",sp,"#7f1d1d","🚫"],["Trusted senders",tr,"#581c87","🛡️"],["Genuine",M.length-sp-tr,"#14532d","✅"]]
+      .map(a=>`<div class="st"><div class="bx" style="background:${a[2]}">${a[3]}</div><div><span class="mu">${a[0]}</span><b>${a[1]}</b></div></div>`).join("");
+    $("ilist").innerHTML=M.map(m=>{const s=m.p>=th&&!m.trusted,k=m.trusted?["tb","Trusted sender"]:s?["ts","Spam"]:["tg","Genuine"];
+      return `<div class="card" style="padding:16px;margin-bottom:12px"><div class="row" style="margin:0;justify-content:space-between"><b>${esc(m.subject)}</b><span class="tag ${k[0]}">${k[1]} · ${Math.round(m.p*100)}%</span></div><div class="mu" style="font-size:13px">${esc(m.from)}</div><div style="margin-top:6px;font-size:14px">${esc(m.snippet)}</div></div>`}).join("");
+    $("iout").style.display="block";}
+
+$("cid").value=localStorage.getItem("gcid")||"";
+const b64=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0)));
+function gbody(p){let pl="",ht="";(function w(x){if(x.parts)x.parts.forEach(w);else if(x.body&&x.body.data){const t=b64(x.body.data);if(x.mimeType=="text/plain")pl+=t+"\n";else if(x.mimeType=="text/html")ht+=t}})(p);
+  return pl||ht.replace(/<(script|style)[\s\S]*?<\/\1>/gi," ").replace(/<[^>]+>/g," ").replace(/&nbsp;/g," ")}
+$("gsi").onclick=()=>{
+  const id=$("cid").value.trim();if(!id){$("gm").textContent="Paste your Google Client ID first (see GOOGLE_SETUP.md).";return}
+  localStorage.setItem("gcid",id);
+  const go=()=>google.accounts.oauth2.initTokenClient({client_id:id,scope:"https://www.googleapis.com/auth/gmail.readonly",callback:gscan}).requestAccessToken();
+  if(window.google&&google.accounts)go();else{const s=document.createElement("script");s.src="https://accounts.google.com/gsi/client";s.onload=go;
+    s.onerror=()=>$("gm").textContent="Could not load Google sign-in. Check your internet.";document.head.appendChild(s)}};
+async function gscan(tr){
+  if(tr.error){$("gm").textContent="Sign-in failed: "+tr.error;return}
+  $("gm").textContent="Reading your Gmail…";
+  try{const H={Authorization:"Bearer "+tr.access_token},n=+$("cnt").value||20,A="https://gmail.googleapis.com/gmail/v1/users/me/messages";
+    const L=await (await fetch(`${A}?maxResults=${n}&labelIds=INBOX`,{headers:H})).json();
+    if(L.error)throw new Error(L.error.message);
+    const M=await Promise.all((L.messages||[]).map(async m=>{const g=await (await fetch(`${A}/${m.id}?format=full`,{headers:H})).json();
+      const h=k=>((g.payload.headers||[]).find(x=>x.name.toLowerCase()==k)||{}).value||"";
+      return {from:h("from"),subject:h("subject")||"(no subject)",body:gbody(g.payload)}}));
+    const r=await (await fetch("/predict",{method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({texts:M.map(m=>"Subject: "+m.subject+"\n"+m.body),froms:M.map(m=>m.from)})})).json();
+    if(r.error)throw new Error(r.error);
+    M.forEach((m,i)=>{m.p=r.probs[i];m.trusted=r.trusted[i];m.snippet=m.body.replace(/\s+/g," ").trim().slice(0,200);delete m.body});
+    showInbox(M);$("gm").textContent="Done. Google access has been removed.";
+  }catch(e){$("gm").textContent="Could not read Gmail: "+e.message+" (Is your account added as a test user? Is the Gmail API enabled?)"}
+  try{google.accounts.oauth2.revoke(tr.access_token)}catch(_){}}
+// perf
+async function loadPerf(){
+  const r=await (await fetch("/report")).json();
+  if(!r.best_model){$("pm").textContent="No report yet. Run setup_and_train.bat first.";return}
+  $("pm").textContent=`Best model: ${r.best_model}. Trained on ${r.rows.toLocaleString()} emails (${r.spam.toLocaleString()} spam, ${r.ham.toLocaleString()} genuine).`;
+  const m=[["Accuracy",r.test_accuracy,"#1e3a8a","🎯"],["Precision",r.test_precision,"#581c87","🔍"],["Recall",r.test_recall,"#14532d","📥"],["F1-score",r.test_f1,"#7c2d12","⚖️"]];
+  $("pst").innerHTML=m.map(a=>`<div class="st"><div class="bx" style="background:${a[2]}">${a[3]}</div><div><span class="mu">${a[0]}</span><b>${(a[1]*100).toFixed(2)}%</b></div></div>`).join("");
+  const c=r.comparison||[];if(c.length){const k=Object.keys(c[0]);
+    $("pt").innerHTML="<tr>"+k.map(x=>`<th>${esc(x)}</th>`).join("")+"</tr>"+c.map(o=>"<tr>"+k.map(x=>`<td>${typeof o[x]=="number"?+o[x].toFixed(4):esc(o[x])}</td>`).join("")+"</tr>").join("")}}
+</script>
+</body>
+</html>

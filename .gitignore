@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+feedback.csv
+retrain_log.csv
+models/
+spam_model.tmp
+.env
+email.csv

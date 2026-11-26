@@ -1,0 +1,53 @@
+{
+  "best_model": "SVM (Linear)",
+  "rows": 4993,
+  "spam": 1462,
+  "ham": 3531,
+  "modern_rows": 728,
+  "cv_accuracy": 0.9869829749589268,
+  "cv_std": 0.004002603368270422,
+  "test_accuracy": 0.985985985985986,
+  "test_precision": 0.9761092150170648,
+  "test_recall": 0.9761092150170648,
+  "test_f1": 0.9761092150170648,
+  "false_positives": 7,
+  "false_negatives": 7,
+  "comparison": [
+    {
+      "Model": "SVM (Linear)",
+      "Test Accuracy": 0.986,
+      "Test Precision": 0.9761,
+      "Test Recall": 0.9761,
+      "Test F1": 0.9761,
+      "False Positives": 7,
+      "False Negatives": 7,
+      "CV Accuracy (5-fold)": 0.987,
+      "CV Accuracy std": 0.004,
+      "CV F1 (5-fold)": 0.9779
+    },
+    {
+      "Model": "Logistic Regression",
+      "Test Accuracy": 0.984,
+      "Test Precision": 0.9632,
+      "Test Recall": 0.9829,
+      "Test F1": 0.973,
+      "False Positives": 11,
+      "False Negatives": 5,
+      "CV Accuracy (5-fold)": 0.9864,
+      "CV Accuracy std": 0.0035,
+      "CV F1 (5-fold)": 0.9769
+    },
+    {
+      "Model": "Naive Bayes",
+      "Test Accuracy": 0.966,
+      "Test Precision": 0.9137,
+      "Test Recall": 0.9761,
+      "Test F1": 0.9439,
+      "False Positives": 27,
+      "False Negatives": 7,
+      "CV Accuracy (5-fold)": 0.9746,
+      "CV Accuracy std": 0.0048,
+      "CV F1 (5-fold)": 0.9576
+    }
+  ]
+}

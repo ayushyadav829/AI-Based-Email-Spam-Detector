@@ -1,0 +1,5 @@
+# Only what the hosted server needs.
+# IMPORTANT: change the next line to the SAME version you trained with (run: pip show scikit-learn), e.g. scikit-learn==1.5.2
+scikit-learn
+nltk
+joblib
